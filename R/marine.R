@@ -7,6 +7,7 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
   rnedata <- requireNamespace("rnaturalearthdata", quietly=TRUE)
   lflt <- requireNamespace("leaflet", quietly=TRUE)
   coper <- requireNamespace("CopernicusMarine", quietly=TRUE)
+  pak <- requireNamespace("pak", quietly=TRUE)
 
   # fedora-gcc on github does not like requireNamespace rnaturalearthhires
   has_hires <- nzchar(system.file(package=paste0("rnaturalearth", "hires")))
@@ -23,8 +24,12 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
         stop("For browseable maps, R >= 4.0.0 is required. Please update your R installation.")
       if(!lflt)
         stop("Please install the leaflet package:\ninstall.packages(\"leaflet\")")
-      if(!coper)
-        stop("Please install the CopernicusMarine package:\ninstall.packages(\"CopernicusMarine\")")
+      if(!coper) {
+        if(!pak)
+          stop(paste("Please install the pak package:\ninstall.packages(\"pak\")",
+          "\n and then install the CopernicusMarine package:\npak::pak(\"pepijn-devries/CopernicusMarine\")"))
+        stop("Please install the CopernicusMarine package:\npak::pak(\"pepijn-devries/CopernicusMarine\")")
+      }
     } else {
         if(!hassf)
           message("Using (ugly) basic map. For better maps, please install the packages sf and rnaturalearth: \ninstall.packages(c(\"sf\", \"rnaturalearth\"))") else {
@@ -38,9 +43,12 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
 
             # rnaturalearthhires plots detailed maps, but is too large to be on CRAN (c. 20 MB)
             # so it has to be installed from github
-            if(!has_hires)
-              message("For detailed maps, install rnaturalearthhires:\n",
-                "'https://github.com/ropensci/rnaturalearthhires'") 
+            if(!has_hires) {
+              if(!pak)
+                stop(paste("Please install the pak package:\ninstall.packages(\"pak\")",
+                  "\n and then install the rnaturalearthhires package:\npak::pak(\"ropensci/rnaturalearthhires\")")) 	
+              stop("Please install the rnaturalearthhires package:\npak::pak(\"ropensci/rnaturalearthhires\")")) 
+            }  
           }
         }
       }
@@ -172,7 +180,7 @@ hav.dist <- function(long1, lat1, long2, lat2) {
 #' @param colour The variable to be plotted as colour. Expects a continuous variable. Defaults to 'dR'.
 #' @param rainbow Whether or not to use a rainbow scale to plot the variable.
 #' @param size Size of the symbols. Defaults to 2.
-#' @param mapsize Resolution of the map. Can be "small" or "large". If the latter, a high-resolution dataset will have to be downloaded using the R package 'rnaturalearthhires'. Since this package is on github but not on CRAN, you will have to download it yourself (using the command remotes::install_github("ropensci/rnaturalearthhires")). Defaults to "small" if 'rnaturalearthhires' is not installed, and to "large" if it is installed.
+#' @param mapsize Resolution of the map. Can be "small" or "large". If the latter, a high-resolution dataset will have to be downloaded using the R package 'rnaturalearthhires'. Since this package is on github but not on CRAN, you will have to download it yourself (using the command pak::pak("ropensci/rnaturalearthhires")). Defaults to "small" if 'rnaturalearthhires' is not installed, and to "large" if it is installed.
 #' @param mincol Colour for minimum values.
 #' @param maxcol Colour for maximum values.
 #' @param feeding Optionally, the output of only specific types of feeding ecology (e.g., deposit, suspension, browser) can be selected. Defaults to returning all feeding ecologies.
@@ -262,7 +270,7 @@ find.shells <- function(longitude, latitude, nearest=50, browse=FALSE, colour="d
 #' @param colour The variable to be plotted as colour. Expects a continuous variable. Defaults to 'dR'.
 #' @param rainbow Whether or not to use a rainbow scale to plot the variable.
 #' @param size Size of the symbols. Defaults to 2.
-#' @param mapsize Resolution of the map. Can be "small" or "large". If the latter, a high-resolution dataset will have to be downloaded using the R package 'rnaturalearthhires'. Since this package is on github but not on CRAN, you will have to download it yourself (using the command remotes::install_github("ropensci/rnaturalearthhires")). Defaults to "small" if 'rnaturalearthhires' is not installed, and to "large" if it is installed.
+#' @param mapsize Resolution of the map. Can be "small" or "large". If the latter, a high-resolution dataset will have to be downloaded using the R package 'rnaturalearthhires'. Since this package is on github but not on CRAN, you will have to download it yourself (using the command pak::pak("ropensci/rnaturalearthhires")). Defaults to "small" if 'rnaturalearthhires' is not installed, and to "large" if it is installed.
 #' @param mincol Colour for minimum values.
 #' @param maxcol Colour for maximum values.
 #' @param feeding Optionally, the output of only specific types of feeding ecology (e.g., deposit, suspension, browser) can be selected. Defaults to returning all feeding ecologies.

@@ -104,8 +104,11 @@ atom <- function(protons=c(), neutrons=c(), roundby=1, talk=TRUE) {
     
   # all is OK
   thisone <- which(elements$protons==protons & elements$neutrons==neutrons)
-  if(length(thisone) == 0)
+  if(length(thisone) == 0) {
+    message("unknown isotope")
     return(NA)
+  }
+
 
   # convert seconds to human-readable time units
   convert_to_units <- function(s, digits=roundby, seconds_in_day=86400,

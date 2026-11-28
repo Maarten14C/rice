@@ -1,3 +1,7 @@
+# rice dev
+* enhanced the error messages of the `atom` function when unknown proton/neutron combinations are provided.
+* the `map.dates` function now works as expected.
+
 # rice 2.4.0
 * new function `atom` to combine protons and neutrons into atoms. The resulting element and isotope are reported, and if it is an unstable one, details of the decay are listed. 
 * new function `decay_series` related to the `atom` function, to extract and plot isotope decay series, e.g., `decay_series("C", 8)` or `decay_series("U", 146)`.
