@@ -1,6 +1,6 @@
 ## Test environments
-* local Mac install, R 4.6.1
-* local fedora install, R 4.6.1
+* local Mac install, R 4.6.2
+* local fedora install, R 4.6.2
 * rhub: R-devel and R-* on windows, linux, mac-arm64
 
 ## R CMD check results
