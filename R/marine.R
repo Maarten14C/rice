@@ -26,7 +26,7 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
         stop("Please install the leaflet package:\ninstall.packages(\"leaflet\")")
       if(!coper) {
         msg <- paste("Please install the CopernicusMarine package:",
-          "\npak::pak(\"pepijn-devries/CopernicusMarine\")" 
+          "\npak::pak(\"pepijn-devries/CopernicusMarine\")") 
         if(!pak)
           stop(paste("Please install the pak package:\ninstall.packages(\"pak\")\n and then",
           msg))
