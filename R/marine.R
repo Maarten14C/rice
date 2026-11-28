@@ -46,8 +46,8 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
             if(!has_hires) {
               if(!pak)
                 stop(paste("Please install the pak package:\ninstall.packages(\"pak\")",
-                  "\n and then install the rnaturalearthhires package:\npak::pak(\"ropensci/rnaturalearthhires\")")) 	
-              stop("Please install the rnaturalearthhires package:\npak::pak(\"ropensci/rnaturalearthhires\")")) 
+                  "\n and then install the rnaturalearthhires package:\npak::pak(\"ropensci/rnaturalearthhires\")"))
+              stop("Please install the rnaturalearthhires package:\npak::pak(\"ropensci/rnaturalearthhires\")") 
             }  
           }
         }

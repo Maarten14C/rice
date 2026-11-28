@@ -24,7 +24,7 @@
 #' @export
 map.dates <- function(S=48, W=-15, N=62, E=5, download=FALSE, rainbow=FALSE, mincol="yellow", maxcol="red", size=1.5, legend.loc="topright") {
 
-  # if p3k14c is installed, take the data from there. If not, suggest to install it, or download data from p3k14c.org
+  # if p3k14c is installed, take the data from there. If not, download data from p3k14c.org or install the package
   pak <- requireNamespace("pak", quietly=TRUE)
   if(getRversion() < "4.0.0")
     stop("R version 4.0.0 or higher is required for this function. Please upgrade R.")
@@ -36,20 +36,20 @@ map.dates <- function(S=48, W=-15, N=62, E=5, download=FALSE, rainbow=FALSE, min
   p3k14c <- nzchar(system.file(package="p3k14c"))
 
   if(p3k14c)
-    dates <- p3k14c::p3k14c_data else
-    # dates <- get("p3k14c_data", envir=asNamespace("p3k14c")) else
+    dates <- read.csv(file.path(system.file(package="p3k14c"), 
+      "p3k14c_scrubbed_fuzzed.csv")) else
       if(download) { # then download from the p3k14c.org site and store in rice's data directory
         dir <- tools::R_user_dir("rice", "data")
         if(!dir.exists(dir))
           dir.create(dir, recursive=TRUE)
         local_file <- file.path(dir, "p3k14c_2022.06.csv")
         url <- "https://www.p3k14c.org/data/p3k14c_2022.06.csv"
-        download.file(url, destfile = local_file, mode = "wb")
+        download.file(url, destfile=local_file, mode="wb")
         dates <- utils::read.csv(local_file)
       } else {
         if(pak)
           stop("please install p3k14c first: 'pak::pak(\"people3k/p3k14c\")', then re-run 'map.dates()'") else
-            stop("please install pak: 'install(\"pak\")' \nthen install p3k14c: 'pak::pak(\"people3k/p3k14c\")' \n then re-run 'map.dates()'")
+            stop("please install pak: 'install.packages(\"pak\")' \nthen install p3k14c: 'pak::pak(\"people3k/p3k14c\")' \n then re-run 'map.dates()'")
         }
 
   dates <- dates[!is.na(dates$Lat),]
