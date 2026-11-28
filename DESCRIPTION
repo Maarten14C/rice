@@ -19,7 +19,7 @@ Imports: rlang, ggplot2, maps (>= 3.4.2.1)
 Suggests:
   knitr, rmarkdown, utf8, pak, sf, flextable,
   rnaturalearthdata, rnaturalearth (>= 1.0.1), audio, tuneR,
-  leaflet, htmltools, CopernicusMarine, testthat (>= 3.0.0)
+  leaflet, htmltools, testthat (>= 3.0.0)
 Language: en-GB
 VignetteBuilder: knitr
 NeedsCompilation: no
