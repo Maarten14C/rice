@@ -6,8 +6,7 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
   rne <- requireNamespace("rnaturalearth", quietly=TRUE)
   rnedata <- requireNamespace("rnaturalearthdata", quietly=TRUE)
   lflt <- requireNamespace("leaflet", quietly=TRUE)
-#  coper <- requireNamespace("CopernicusMarine", quietly=TRUE)
-  coper <- nzchar(system.file(package = "CopernicusMarine"))
+  coper <- nzchar(system.file(package="CopernicusMarine"))
   pak <- requireNamespace("pak", quietly=TRUE)
 
   # fedora-gcc on github does not like requireNamespace rnaturalearthhires
@@ -26,10 +25,12 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
       if(!lflt)
         stop("Please install the leaflet package:\ninstall.packages(\"leaflet\")")
       if(!coper) {
+        msg <- paste("Please install the CopernicusMarine package:",
+          "\npak::pak(\"pepijn-devries/CopernicusMarine\")" 
         if(!pak)
-          stop(paste("Please install the pak package:\ninstall.packages(\"pak\")",
-          "\n and then install the CopernicusMarine package:\npak::pak(\"pepijn-devries/CopernicusMarine\")"))
-        stop("Please install the CopernicusMarine package:\npak::pak(\"pepijn-devries/CopernicusMarine\")")
+          stop(paste("Please install the pak package:\ninstall.packages(\"pak\")\n and then",
+          msg))
+        stop(msg)
         addCmsWMTSTiles <- get("addCmsWMTSTiles", envir=asNamespace("CopernicusMarine"))		
       }
     } else {

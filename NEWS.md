@@ -1,4 +1,4 @@
-# rice dev
+# rice 2.4.1
 * enhanced the error messages of the `atom` function when unknown proton/neutron combinations are provided.
 * the `map.dates` function now works as expected.
 
