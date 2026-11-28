@@ -1,7 +1,7 @@
 ---
 title: "Introduction to the rice package"
 output:
-  rmarkdown::html_vignette:
+  html_vignette:
     toc: true
     toc_depth: 3
     number_sections: true
