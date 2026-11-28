@@ -6,7 +6,8 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
   rne <- requireNamespace("rnaturalearth", quietly=TRUE)
   rnedata <- requireNamespace("rnaturalearthdata", quietly=TRUE)
   lflt <- requireNamespace("leaflet", quietly=TRUE)
-  coper <- requireNamespace("CopernicusMarine", quietly=TRUE)
+#  coper <- requireNamespace("CopernicusMarine", quietly=TRUE)
+  coper <- nzchar(system.file(package = "CopernicusMarine"))
   pak <- requireNamespace("pak", quietly=TRUE)
 
   # fedora-gcc on github does not like requireNamespace rnaturalearthhires
@@ -29,6 +30,7 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
           stop(paste("Please install the pak package:\ninstall.packages(\"pak\")",
           "\n and then install the CopernicusMarine package:\npak::pak(\"pepijn-devries/CopernicusMarine\")"))
         stop("Please install the CopernicusMarine package:\npak::pak(\"pepijn-devries/CopernicusMarine\")")
+        addCmsWMTSTiles <- get("addCmsWMTSTiles", envir=asNamespace("CopernicusMarine"))		
       }
     } else {
         if(!hassf)
@@ -71,7 +73,7 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
     map <- leaflet::addLayersControl(map,
       baseGroups=c("Esri Satellite", "Positron", "Sea Water Potential Temperature"),
       options=leaflet::layersControlOptions(collapsed = FALSE))
-    map <- CopernicusMarine::addCmsWMTSTiles(map,
+    map <- addCmsWMTSTiles(map,
       product="GLOBAL_ANALYSISFORECAST_PHY_001_024",
       layer="cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m",
       variable="thetao", tilematrixset="EPSG:3857",
