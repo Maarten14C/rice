@@ -28,7 +28,7 @@ ocean.map <- function(S, W, N, E, shells=c(), browse=FALSE, mapsize="large", pad
         msg <- paste("Please install the CopernicusMarine package:",
           "\npak::pak(\"pepijn-devries/CopernicusMarine\")") 
         if(!pak)
-          stop(paste("Please install the pak package:\ninstall.packages(\"pak\")\n and then",
+          stop(paste("Please install the pak package:\ninstall.packages(\"pak\")\n",
           msg))
         stop(msg)
         addCmsWMTSTiles <- get("addCmsWMTSTiles", envir=asNamespace("CopernicusMarine"))		
